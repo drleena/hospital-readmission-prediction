@@ -1,0 +1,10 @@
+Column,Decision
+weight,Dropped
+payer_code,Replaced ? with Missing
+medical_specialty,Replaced ? with Missing
+race,Replaced ? with Missing
+gender,Replaced Unknown/Invalid with Missing
+A1Cresult,Retained None category
+max_glu_serum,Retained None category
+examide,Dropped constant column
+citoglipton,Dropped constant column

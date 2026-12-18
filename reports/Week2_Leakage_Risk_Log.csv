@@ -1,0 +1,42 @@
+variable,variable_type,description,modelling_decision,leakage_risk_or_notes
+readmitted,Outcome variable,Used to derive target only,Exclude from predictors,Direct target leakage
+target,Prediction outcome,Binary outcome: <30 versus other,Target only,Never include as predictor
+encounter_id,Encounter identifier,Unique encounter identifier,Exclude from predictors,Identifier; may encode ordering
+patient_nbr,Patient identifier,Groups encounters belonging to the same patient,Grouping only,Must not be used as predictor
+discharge_disposition_id,Discharge destination,Original discharge disposition,Candidate predictor; verify,"Available at discharge, but may reflect post-admission events"
+discharge_group,Derived discharge destination,Grouped discharge disposition,Candidate predictor; verify,Same timing consideration as discharge disposition
+diag_1,Diagnosis code,Original primary diagnosis,Exclude raw code; use grouped feature if justified,Diagnosis timing must be verified
+diag_2,Diagnosis code,Original secondary diagnosis,Exclude raw code; use grouped feature if justified,Diagnosis timing must be verified
+diag_3,Diagnosis code,Original tertiary diagnosis,Exclude raw code; use grouped feature if justified,Diagnosis timing must be verified
+diag_1_group,Derived diagnosis,Grouped primary diagnosis,Candidate predictor; verify,Diagnosis timing must be verified
+diag_2_group,Derived diagnosis,Grouped secondary diagnosis,Candidate predictor; verify,Diagnosis timing must be verified
+diag_3_group,Derived diagnosis,Grouped tertiary diagnosis,Candidate predictor; verify,Diagnosis timing must be verified
+number_outpatient,Healthcare utilisation,Prior outpatient visits,Candidate predictor,Confirm historical time window
+number_emergency,Healthcare utilisation,Prior emergency visits,Candidate predictor,Confirm historical time window
+number_inpatient,Healthcare utilisation,Prior inpatient visits,Candidate predictor,Confirm historical time window
+total_prior_visits,Derived utilisation,Sum of prior visits,Candidate predictor,Confirm component time windows
+had_prior_inpatient,Derived utilisation,Indicator of prior inpatient visits,Candidate predictor,Confirm component time window
+had_prior_emergency,Derived utilisation,Indicator of prior emergency visits,Candidate predictor,Confirm component time window
+time_in_hospital,Encounter information,Length of current stay,Candidate predictor,Known at discharge
+los_band,Derived encounter information,Grouped length of stay,Candidate predictor,Known at discharge
+race,Demographic,Patient race,Candidate predictor,Check fairness and missingness
+gender,Demographic,Patient gender,Candidate predictor,Check fairness and missingness
+age,Demographic,Age interval,Candidate predictor,Available at admission
+age_mid,Derived demographic,Approximate age midpoint,Candidate predictor,Available at admission
+num_lab_procedures,Clinical activity,Laboratory procedures,Candidate predictor; verify,Confirm availability by discharge
+num_procedures,Clinical activity,Procedures performed,Candidate predictor; verify,Confirm availability by discharge
+number_diagnoses,Clinical information,Number of diagnoses,Candidate predictor; verify,Confirm when finalised
+max_glu_serum,Laboratory result,Maximum glucose category,Candidate predictor; verify,Confirm result timing
+A1Cresult,Laboratory result,HbA1c category,Candidate predictor; verify,Confirm result timing
+a1c_group,Derived laboratory result,Grouped HbA1c category,Candidate predictor; verify,Same timing as A1Cresult
+n_diabetes_meds,Derived medication feature,Count of recorded diabetes medications,Candidate predictor; verify,Confirm medication snapshot timing
+n_med_changes,Derived medication feature,Count of medication dose changes,Candidate predictor; verify,Confirm medication snapshot timing
+on_insulin,Derived medication feature,Insulin use indicator,Candidate predictor; verify,Confirm medication snapshot timing
+on_diabetes_med,Derived medication feature,Diabetes medication indicator,Candidate predictor; verify,Confirm medication snapshot timing
+med_changed,Derived medication feature,Medication change indicator,Candidate predictor; verify,Confirm medication snapshot timing
+change,Medication information,Whether medication was changed,Candidate predictor; verify,Confirm medication snapshot timing
+diabetesMed,Medication information,Whether diabetes medication was prescribed,Candidate predictor; verify,Confirm medication snapshot timing
+payer_code,Administrative,Payment source,Candidate predictor; review,Potential proxy for socioeconomic status
+medical_specialty,Administrative,Admitting physician specialty,Candidate predictor; verify,Confirm availability at prediction point
+admission_type_id,Admission information,Admission type,Candidate predictor,Available at admission
+admission_source_id,Admission information,Admission source,Candidate predictor,Available at admission

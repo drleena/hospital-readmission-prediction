@@ -1,0 +1,31 @@
+feature_name,derivation_or_source,rationale,available_at_discharge
+race,Original categorical variable,Patient demographic characteristic,Yes
+gender,Original categorical variable,Patient demographic characteristic,Yes
+age,Original age interval,Patient age group,Yes
+age_mid,Lower age interval boundary + 5,Approximate numerical representation of age,Yes
+admission_type_id,Original categorical variable,Type of hospital admission,Yes
+admission_source_id,Original categorical variable,Source of admission,Yes
+discharge_disposition_id,Original categorical variable,Original discharge destination code,"Yes, at discharge"
+discharge_group,Grouped discharge disposition codes,Simplified discharge destination categories,"Yes, at discharge"
+time_in_hospital,Original numeric variable,Length of current hospital stay,"Yes, at discharge"
+los_band,Binned time_in_hospital,Categorical representation of length of stay,"Yes, at discharge"
+number_outpatient,Original numeric variable,Prior outpatient visits,Assumed yes; verify time window
+number_emergency,Original numeric variable,Prior emergency visits,Assumed yes; verify time window
+number_inpatient,Original numeric variable,Prior inpatient visits,Assumed yes; verify time window
+total_prior_visits,"Sum of inpatient, outpatient and emergency visits",Overall prior healthcare utilisation,Assumed yes; verify time window
+had_prior_inpatient,"1 if number_inpatient > 0, otherwise 0",Indicates previous inpatient utilisation,Assumed yes; verify time window
+had_prior_emergency,"1 if number_emergency > 0, otherwise 0",Indicates previous emergency utilisation,Assumed yes; verify time window
+diag_1_group,ICD-9 grouping of diag_1,Broad primary diagnosis category,Timing assumption; verify
+diag_2_group,ICD-9 grouping of diag_2,Broad secondary diagnosis category,Timing assumption; verify
+diag_3_group,ICD-9 grouping of diag_3,Broad tertiary diagnosis category,Timing assumption; verify
+number_diagnoses,Original numeric variable,Number of diagnoses recorded,Timing assumption; verify
+num_lab_procedures,Original numeric variable,Laboratory procedures during encounter,"Yes, at discharge"
+num_procedures,Original numeric variable,Procedures during encounter,"Yes, at discharge"
+max_glu_serum,Original categorical variable,Maximum glucose serum result category,Timing assumption; verify
+A1Cresult,Original categorical variable,HbA1c result category,Timing assumption; verify
+a1c_group,Grouped A1Cresult categories,Simplified HbA1c status,Timing assumption; verify
+n_diabetes_meds,Count of medication fields not equal to No,Number of recorded diabetes medications,Timing assumption; verify
+n_med_changes,Count of medication fields equal to Up or Down,Number of medication dose changes,Timing assumption; verify
+on_insulin,"1 if insulin is not No, otherwise 0",Indicates recorded insulin use,Timing assumption; verify
+on_diabetes_med,"1 if diabetesMed is Yes, otherwise 0",Indicates recorded diabetes medication use,Timing assumption; verify
+med_changed,"1 if change is Ch, otherwise 0",Indicates any medication change,Timing assumption; verify

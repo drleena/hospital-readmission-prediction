@@ -1,0 +1,17 @@
+Item,Decision
+Prediction target,30-day hospital readmission
+Positive class,Readmitted within 30 days (<30)
+Negative class,Not readmitted within 30 days (>30 or NO)
+Prediction point,At hospital discharge
+Grouping variable,patient_nbr
+Train-test split,GroupShuffleSplit
+Training proportion,80%
+Test proportion,20%
+Random seed,42
+Cross-validation strategy,StratifiedGroupKFold
+Number of folds,5
+Cross-validation population,Training data only
+Patient overlap,No patient overlap between train and test
+Preprocessing strategy,Median imputation and standardisation for numerical variables; one-hot encoding for categorical variables
+Preprocessing fitting,Fit within each training fold; transform validation data
+Test set usage,Reserved for final evaluation after model selection
