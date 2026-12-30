@@ -1,0 +1,16 @@
+risk_group,sample_index,predicted_probability,feature,feature_value,shap_value
+low,1965,0.02459343,age_mid,15,-0.32869843
+low,1965,0.02459343,discharge_group,Home,-0.25259712
+low,1965,0.02459343,number_inpatient,0,-0.24141122
+low,1965,0.02459343,number_diagnoses,1,-0.21900631
+low,1965,0.02459343,num_medications,3,-0.13531795
+middle,14081,0.09738529,number_inpatient,0,-0.18874969
+middle,14081,0.09738529,diag_1_group,Circulatory,0.09761784
+middle,14081,0.09738529,total_prior_visits,0,-0.077923544
+middle,14081,0.09738529,num_medications,6,-0.06694209
+middle,14081,0.09738529,had_prior_inpatient,0,-0.060304314
+high,18818,0.6130705,number_inpatient,13,1.9278989
+high,18818,0.6130705,total_prior_visits,14,0.21103965
+high,18818,0.6130705,had_prior_inpatient,1,0.13386135
+high,18818,0.6130705,payer_code,Missing,0.10543988
+high,18818,0.6130705,time_in_hospital,8,0.06531139

@@ -1,0 +1,11 @@
+feature,risk,availability,decision
+number_inpatient,Historical utilisation,Verify preceding-year definition,Retain if historical only
+total_prior_visits,Future visit contamination,Before index encounter,Retain if historical only
+had_prior_inpatient,Derived from historical utilisation,Before index encounter,Retain
+had_prior_emergency,Derived from historical utilisation,Before index encounter,Retain
+discharge_group,Discharge information,At discharge,Retain for discharge-time prediction
+time_in_hospital,Final length of stay,At discharge,Retain for discharge-time prediction
+diagnosis groups,Diagnosis documentation timing,Verify available by discharge,Retain subject to timing verification
+medication variables,Medication reconciliation timing,Verify available by discharge,Retain subject to timing verification
+target/readmitted,Direct outcome leakage,After prediction point,Excluded
+patient_nbr/encounter_id,Identifier leakage,Identifiers,Excluded from predictors

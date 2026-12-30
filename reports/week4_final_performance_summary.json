@@ -1,0 +1,12 @@
+{
+    "model": "XGBoost",
+    "mean_oof_ap": 0.21696901239323524,
+    "mean_oof_roc_auc": 0.6685896111631162,
+    "mean_precision_top10": 0.25795097423004404,
+    "brier_score": 0.09708288754495101,
+    "threshold": 0.14,
+    "precision_at_threshold": 0.20141161073198094,
+    "recall_at_threshold": 0.47315252003953,
+    "f1_at_threshold": 0.28254811317661715,
+    "flagged_rate": 0.26903246900228867
+}
